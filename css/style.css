@@ -1,0 +1,973 @@
+body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+     display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+      
+    }
+
+    /* Навигация */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    :root {
+    --light-bg: #f5f7fa;
+    --white: #ffffff;
+}
+
+
+    main{
+      flex: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #004080;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      padding: 0.5rem 1rem;
+      display: block;
+    }
+
+    nav ul li a:hover {
+      background: #004080;
+      color: #fff;
+      border-radius: 5px;
+    }
+
+    /* Падащо меню */
+    nav ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    nav ul li:hover ul {
+      display: block;
+    }
+
+    nav ul li ul li {
+      width: 200px;
+    }
+
+   
+   
+
+    .btn {
+      background: #004080;
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .btn:hover {
+      background: #0066cc;
+    }
+
+    /* Хамбургер меню - странично меню */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: calc(-1 * 250px);
+
+  width: 250px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+  z-index: 2000;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.side-menu.active {
+  right: 0;
+}
+
+.side-menu .close-btn {
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  padding: 10px 20px;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.side-menu ul li a {
+  display: block;
+  padding: 10px 20px;
+  color: #004080;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.side-menu ul li a:hover {
+  background: #004080;
+  color: #fff;
+}
+
+.side-menu ul li .submenu {
+  display: none;
+  padding-left: 20px;
+}
+
+.side-menu ul li.open .submenu {
+  display: block;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1500;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Хамбургер бутон (три линии) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 3000;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #004080;
+  display: block;
+  border-radius: 2px;
+}
+
+
+/* =========================================
+   HERO – нов минималистичен корпоративен стил
+========================================= */
+.hero {
+    height: 100dvh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+padding-top: 90px;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.hero p {
+    max-width: 720px;
+    font-size: 1.25rem;
+    opacity: 0.95;
+}
+
+/* Мобилно диз. */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .hero p  { font-size: 1rem; }
+}
+
+
+
+/* =========================================
+   КАРТИ – SERVICES & ADVANTAGES
+========================================= */
+
+/* Контейнер */
+.section-cards {
+    padding: 80px 0;
+    background: #f6f9fc;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #004080;
+    margin-bottom: 40px;
+}
+
+/* Грид */
+.cards-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Карта */
+.card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid #e3e8ef;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.card h3 {
+    color: #004080;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.5rem;
+}
+
+/* =========================================
+   WORK PROCESS – обновен
+========================================= */
+.work-process {
+    padding: 100px 0;
+    background: #f5f7fa; /* светъл фон за contrast */
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.step {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px 25px;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: -6px;
+    background: linear-gradient(135deg, #1a73e8, #004080);
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Заглавия и текст */
+.step h3 {
+    margin-top: 25px;
+    color: #004080;
+    font-size: 1.3rem;
+}
+
+.step p {
+    color: #555;
+    line-height: 1.6rem;
+    margin-top: 10px;
+}
+
+/* =========================================
+   CTA SECTION – обновен
+========================================= */
+.cta {
+    padding: 100px 20px;
+    background: linear-gradient(120deg, #004080, #1a73e8);
+    text-align: center;
+    color: #fff;
+    border-radius: 20px;
+    margin: 50px auto;
+    max-width: 1200px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.cta p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.cta .btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background: #fff;
+    color: #004080;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.cta .btn:hover {
+    background: #f0f0f0;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* =========================================
+   WORK PROCESS – responsive
+========================================= */
+@media (max-width: 1024px) {
+    .work-process {
+        padding: 80px 15px;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .step {
+        padding: 25px 20px;
+    }
+
+    .step-number {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+        top: -12px;
+        left: -12px;
+    }
+
+    .step h3 {
+        font-size: 1.2rem;
+    }
+
+    .step p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .work-process {
+        padding: 60px 10px;
+    }
+
+    .process-steps {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .step {
+        padding: 20px 15px;
+    }
+
+    .step-number {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+        top: -10px;
+        left: -10px;
+    }
+
+    .step h3 {
+        font-size: 1.1rem;
+    }
+
+    .step p {
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================
+   CTA SECTION – responsive
+========================================= */
+@media (max-width: 1024px) {
+    .cta {
+        padding: 80px 20px;
+        border-radius: 15px;
+    }
+
+    .cta h2 {
+        font-size: 2rem;
+    }
+
+    .cta p {
+        font-size: 1.1rem;
+    }
+
+    .cta .btn {
+        padding: 14px 35px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cta {
+        padding: 60px 15px;
+        border-radius: 10px;
+    }
+
+    .cta h2 {
+        font-size: 1.7rem;
+    }
+
+    .cta p {
+        font-size: 1rem;
+    }
+
+    .cta .btn {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* =========================================
+   FADE-IN EFFECT
+========================================= */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN BREAKPOINTS
+========================================= */
+
+/* Extra small phones */
+@media (max-width: 375px) {
+    h1 { font-size: 1.9rem; }
+    h2 { font-size: 1.4rem; }
+    .hero { padding: 70px 20px; }
+}
+
+/* Phones horizontal / bigger phones */
+@media (max-width: 480px) {
+    nav .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .container { padding: 0 15px; }
+    h1 { font-size: 2.3rem; }
+    h2 { font-size: 1.6rem; }
+}
+
+/* Small laptops */
+@media (max-width: 1280px) {
+    :root { --max-width: 1050px; }
+}
+
+/* Large monitors */
+@media (min-width: 1600px) {
+    :root { --max-width: 1400px; }
+}
+/* Картинката във футъра */
+.project-image {
+    max-width: 260px;
+    display: block;
+    margin-bottom: 15px;
+    opacity: 0.95;
+}
+
+/* Desktop: показва само във футъра */
+.desktop-only {
+    display: block;
+}
+
+/* Mobile: показва само в sidebar */
+.mobile-only {
+    display: none;
+}
+
+/* На мобилен – разменяме видимостта */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+    .mobile-only {
+        display: block;
+        width: 90%;
+        margin: 20px auto;
+    }
+}
+
+footer {
+    position: relative;
+    background: #004080;
+      color: #fff;
+    text-align: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* EU Corner – малка, прибрана картинка */
+.eu-corner {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 120px;       /* регулираш размера */
+    opacity: 0.95;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Мобилно – махаме от футъра */
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+}
+
+/* Popup overlay */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Голямата снимка */
+.popup-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #000;
+}
+
+/* X бутон */
+.close-popup {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+}
+
+:root {
+    --blue: #1a73e8;
+    --blue-dark: #0a2a43;
+    --white: #fff;
+    --gray: #f5f5f5;
+}
+
+body.accounting-page {
+    background: var(--gray);
+    color: var(--blue-dark);
+    font-family: "Inter", sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+.accounting-hero {
+    height: 80dvh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    ),
+    url("https://plus.unsplash.com/premium_photo-1679923813998-6603ee2466c5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    center/cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+padding-top: 90px;
+    color: #fff;
+    padding: 0 20px;
+}
+
+.accounting-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.accounting-hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.accounting-hero .btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.accounting-hero .btn:hover {
+    background: #1667c6;
+}
+
+/* За таблети */
+@media (max-width: 1024px) {
+    .accounting-hero {
+        height: 60dvh;
+        padding-top: 60px;
+    }
+
+    .accounting-hero h1 {
+        font-size: 2rem;
+    }
+
+    .accounting-hero p {
+        font-size: 0.95rem;
+        max-width: 500px;
+    }
+
+    .accounting-hero .btn {
+        padding: 12px 30px;
+        font-size: 0.95rem;
+    }
+}
+
+/* За мобилни телефони */
+@media (max-width: 768px) {
+    .accounting-hero {
+        height: 50dvh;
+        padding-top: 40px;
+    }
+
+    .accounting-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .accounting-hero p {
+        font-size: 0.9rem;
+        max-width: 90%;
+    }
+
+    .accounting-hero .btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+    }
+}
+
+/* За много малки екрани (phones < 480px) */
+@media (max-width: 480px) {
+    .accounting-hero {
+        height: 45dvh;
+        padding-top: 30px;
+    }
+
+    .accounting-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .accounting-hero p {
+        font-size: 0.85rem;
+    }
+
+    .accounting-hero .btn {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+}
+
+
+/* =========================================
+   SERVICES SECTION
+========================================= */
+.services {
+    padding: 70px 20px;
+    background: var(--gray);
+}
+
+.services h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2rem;
+}
+
+.service-cards {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.service-cards .card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.service-cards .card i {
+    font-size: 2.5rem;
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   INFO SECTION
+========================================= */
+.info {
+    padding: 70px 20px;
+    background: var(--white);
+}
+
+.info-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info-text {
+    flex: 1 1 400px;
+}
+
+.info-text h2 {
+    margin-bottom: 20px;
+    color: var(--blue-dark);
+    font-size: 2rem;
+}
+
+.info-text p {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.info-text .btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.info-text .btn:hover {
+    background: #1667c6;
+}
+
+.info-image {
+    flex: 1 1 400px;
+}
+
+.info-image img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+
+
+/* =========================================
+   MEDIA QUERIES
+========================================= */
+@media (max-width: 992px) {
+    .info-wrapper {
+        flex-direction: column;
+    }
+
+    .service-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .accounting-hero h1 {
+        font-size: 2rem;
+    }
+
+    .services h2,
+    .info-text h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .accounting-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        padding: 12px 25px;
+    }
+}
+.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: .6s ease;
+}
+.contact-main {
+    padding: 80px 20px;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-section {
+    display: flex;
+    flex-direction: column; /* подреждаме вертикално */
+    gap: 20px; /* разстояние между картите */
+    
+    width: 100%;
+    margin: 0 auto; /* центрираме секцията */
+}
+
+
+.contact-card {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    flex: 1 1 300px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.contact-card h2 {
+    color: #004080;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.contact-card a {
+    color: #1a73e8;
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .contact-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+main{
+    flex: 1;
+}
